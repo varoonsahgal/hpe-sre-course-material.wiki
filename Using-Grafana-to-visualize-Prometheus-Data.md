@@ -34,7 +34,10 @@ Click the panel title, then click Edit.
 
 Set the metric so it tracks the average of all our response times via bucket:
 
- sum(rate(hpe_request_hist_bucket[30s])) by (le)
+```bash
+sum(rate(hpe_request_hist_bucket[30s])) by (le)
+```
+
 Ensure the Legend is also set to {{le}}
 
 Switch to the Axes tab and change the Data Format to Time series buckets.
