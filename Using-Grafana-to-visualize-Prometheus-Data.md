@@ -1,6 +1,8 @@
 
 # Lab Overview
-While Prometheus is a wonderful took for keep track of our metrics, its graphing and dashboard capabilities leave a lot to be desired. This is where Grafana comes in. Grafana allows us to create beautiful persistent dashboards using our Prometheus data. These dashboards let us gain insight in the parts of our infrastructure that are most important to us, without having to continually manually query with PromQL or viewing and click on our recording rules. From our Node Exporter data to tracking our current alerts, Grafana provides us with visual insight into what's happening.
+While Prometheus is a wonderful took for keep track of our metrics, its graphing and dashboard capabilities leave a lot to be desired. This is where Grafana comes in. Grafana allows us to create beautiful persistent dashboards using our Prometheus data. 
+
+These dashboards let us gain insight in the parts of our infrastructure that are most important to us, without having to continually manually query with PromQL or viewing and click on our recording rules. From our Node Exporter data to tracking our current alerts, Grafana provides us with visual insight into what's happening.
 
 Objectives
 
@@ -20,9 +22,9 @@ In a new window or tab, open the [JSON data for the dashboard](https://raw.githu
 
 Return to your Grafana instance. Paste in the JSON in the provided text box.
 
-# Create a new dashboard called "Forethought"
+# Create a new dashboard called "HPE"
 
-Click the plus sign again, this time selecting Dashboard from the options. Click the cog icon on the top of the screen and rename the dashboard to Forethought. Save.
+Click the plus sign again, this time selecting Dashboard from the options. Click the cog icon on the top of the screen and rename the dashboard to HPE. Save.
 
 # Add a heatmap to the dashboard
 
@@ -32,7 +34,7 @@ Click the panel title, then click Edit.
 
 Set the metric so it tracks the average of all our response times via bucket:
 
- sum(rate(forethought_request_hist_bucket[30s])) by (le)
+ sum(rate(hpe_request_hist_bucket[30s])) by (le)
 Ensure the Legend is also set to {{le}}
 
 Switch to the Axes tab and change the Data Format to Time series buckets.
