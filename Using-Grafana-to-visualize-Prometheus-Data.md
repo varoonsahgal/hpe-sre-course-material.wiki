@@ -4,7 +4,7 @@ While Prometheus is a wonderful took for keep track of our metrics, its graphing
 
 These dashboards let us gain insight in the parts of our infrastructure that are most important to us, without having to continually manually query with PromQL or viewing and click on our recording rules. From our Node Exporter data to tracking our current alerts, Grafana provides us with visual insight into what's happening.
 
-Objectives
+Let's look at how to setup a Grafana dashboard and connect it to display our Prometheus metrics
 
 # Add Prometheus as a data source
 
