@@ -9,7 +9,7 @@ So, in this lab we will configure Prometheus to ensure that the notifications go
 Here are the steps to follow for the lab:
 
 
-# Add a Rules File:
+# Add a Rules File
 
 ```bash
 sudo $EDITOR /etc/prometheus/prometheus.yml
