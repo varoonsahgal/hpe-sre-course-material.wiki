@@ -11,7 +11,7 @@ Here are the steps to follow:
 
 
 
-```code 
+```bash
 sudo $EDITOR /etc/prometheus/prometheus.yml
 
 rule_files:
