@@ -2,10 +2,18 @@ We can write alerts in Prometheus.  But alerting is only half of the puzzle - we
 
 For instance, maybe once an alert is triggered (perhaps a service is down for more than 1 minute or our website's response time is considerably slow) we want to send out an email to our engineers, or send alerts to PagerDuty.  That way someone can take action and actually remedy the situation.
 
-Why do we need an alert manager?  Because 
+This is why we have Alert Manager in Prometheus!
+
+Here are the steps to follow:
+
+
+# Add a Rules File:
+
+
 
 ```code 
-test 
-stes
+sudo $EDITOR /etc/prometheus/prometheus.yml
 
+rule_files:
+  - "rules.yml"
 ```code
