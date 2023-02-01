@@ -16,4 +16,4 @@ sudo $EDITOR /etc/prometheus/prometheus.yml
 
 rule_files:
   - "rules.yml"
-```code
+```
