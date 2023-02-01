@@ -13,7 +13,19 @@ Here are the steps to follow:
 
 ```bash
 sudo $EDITOR /etc/prometheus/prometheus.yml
+```
 
+Then inside the prometheus.yml file add this:
+
+```bash
 rule_files:
   - "rules.yml"
 ```
+
+Save and exit that file after making the edit.
+
+
+# Add a Rules File:
+
+
+
