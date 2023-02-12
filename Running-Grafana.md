@@ -34,3 +34,9 @@ You may either set a new password at this point or simply press "Skip" to keep t
 
 You should then see the Grafana start page:
 
+
+
+
+
+
+
