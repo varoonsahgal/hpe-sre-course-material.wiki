@@ -2,7 +2,8 @@ Our very first step is to learn how to select data in PromQL. Let's see how to s
 
 This query will return all series that have the metric name `demo_api_request_duration_seconds_count`:
 
-```promql
+```code
 demo_api_request_duration_seconds_count
 ```
 
+You can paste that into the 
