@@ -23,9 +23,15 @@ demo_api_request_duration_seconds_count{method="POST"}
 
 You can then also add more label matchers using commas:
 
-```code
+```promql
 demo_api_request_duration_seconds_count{method="POST", path="/api/bar"}
 ```
+
+The result looks like this:
+
+
+
+
 
 
 
