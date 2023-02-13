@@ -27,11 +27,8 @@ You can then also add more label matchers using commas:
 demo_api_request_duration_seconds_count{method="POST", path="/api/bar"}
 ```
 
-The result looks like this:
+The result may look like this:
 
 
-
-
-
-
+<img width="1576" alt="Screen Shot 2023-02-13 at 1 23 16 AM" src="https://user-images.githubusercontent.com/25653204/218385689-e5910c06-4d54-4d51-8654-f896c58ce3d1.png">
 
