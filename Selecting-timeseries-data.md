@@ -30,4 +30,12 @@ demo_api_request_duration_seconds_count{method="POST", path="/api/bar"}
 
 The result may look like this:
 
-<img width="1033" alt="Screen Shot 2023-02-13 at 1 24 06 AM" src="https://user-images.githubusercontent.com/25653204/218385814-57fef5b5-92ba-4441-904a-5a9b18107757.png">
+<img width="1033" alt="Screen Shot 2023-02-13 at 1 24 06 AM" src="https://user-images.githubusercontent.com/25653204/218385814-57fef5b5-92ba-4441-904a-5a9b18107757.png">'
+
+You can even omit the metric name completely and retrieve all series whose path label starts with /api:
+
+```code
+{path=~"/api.*"}
+```
+
+Go ahead and run that and you will see different metric names returned in the result set!  Including counters, sums, etc..
