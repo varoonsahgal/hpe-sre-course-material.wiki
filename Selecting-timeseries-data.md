@@ -83,10 +83,18 @@ For example, to select the free memory one hour ago, run this query:
 demo_memory_usage_bytes{type="free"} offset 1h
 ```
 
+## Challenge exercises!
+
+1. Build a query that selects all series.
+
+Hint: All series in Prometheus always have at least a metric name (__name__ label), and in the demo Prometheus server, all series also have a job label.
 
 
 
+2. Build a query that selects all series with the metric name demo_api_request_duration_seconds_count where the method label is not POST.
 
+
+3. Build a query that selects a time range of 1 minute of free memory (using the metric demo_memory_usage_bytes) from one hour ago.
 
 
 
