@@ -21,7 +21,8 @@ To query only those series of the `demo_api_request_duration_seconds_count` metr
 demo_api_request_duration_seconds_count{method="POST"}
 ```
 
-You can then also add more label matchers using commas:
+You can then also add more label matchers using commas - note that when combining multiple matchers, all of them need to apply in order to select a series.
+
 
 ```promql
 demo_api_request_duration_seconds_count{method="POST", path="/api/bar"}
