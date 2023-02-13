@@ -39,3 +39,54 @@ You can even omit the metric name completely and retrieve all series whose path 
 ```
 
 Go ahead and run that and you will see different metric names returned in the result set!  Including counters, sums, etc..
+
+Internally, the metric name is also just a special label with the name __name__. So this query:
+
+```
+demo_api_request_duration_seconds_count
+```
+...is just a short-hand form for this equivalent query:
+
+```
+{__name__="demo_api_request_duration_seconds_count"}
+```
+
+## Selecting ranges of time
+
+Writing selectors as above gives us the single latest value for all selected series.  This is what's known as an instant vector.  However, some functions require you to pass not a single value, but a range of values for each series over time.  
+
+
+You can change an instant vector selector into a range vector selector by appending a duration specifier in the form of [<number><unit>] (e.g. [5m] for 5 minutes).
+
+To query for the free memory in bytes over the last 5 minutes - note the square brackets - go ahead and run this query:
+
+```code
+demo_memory_usage_bytes{type="free"}[5m]
+```
+
+Valid duration units are:
+
+ms - milliseconds
+s - seconds
+m - minutes
+h - hours
+d - days
+y - years
+
+## Time-shifting selected data by a fixed offset
+
+Sometimes you need to access past data in a time-shifted way, usually to compare it to current data. To time-shift past data into the present, append an offset <duration> modifier to any range or instant series selector (e.g. my_metric offset 5m or my_metric[1m] offset 7d).
+
+For example, to select the free memory one hour ago, run this query:
+
+```code
+demo_memory_usage_bytes{type="free"} offset 1h
+```
+
+
+
+
+
+
+
+
