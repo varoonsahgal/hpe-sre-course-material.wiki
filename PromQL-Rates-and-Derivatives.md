@@ -66,3 +66,15 @@ predict_linear(demo_disk_usage_bytes{job="demo"}[15m], 3600)
 
 This can be useful for building alerts that tell you if the disk is about to fill up in several hours.
 
+## Challenge Exercises
+1. The demo_cpu_usage_seconds_total metric counts the number of seconds spent in different CPU modes since process start time. Build a query that calculates the CPU usage in number of cores, as averaged over the last 10 minutes.
+
+Hint: A single CPU core can spend at most 1 second per second in a given CPU mode (otherwise it would have to bend time!). Note that each demo service instance simulates having 4 cores, but does not split up the metric demo_cpu_usage_seconds_total by each core. Thus, this metric aggregates all four cores into a single time series for each mode, and the per-second increase for each mode can be at most 4, with 4 being equivalent to 100% usage of all four cores in a given mode, and 0 being equivalent to 0% usage.
+
+2. Build a query that calculates by how much the gauge metric process_resident_memory_bytes is going up or down per second for all monitored processes, averaged over the last minute.
+
+
+
+
+
+
