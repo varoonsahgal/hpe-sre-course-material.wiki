@@ -207,6 +207,18 @@ You can also click on the "Source" link to show the underlying alerting PromQL e
 During an outage, inspecting the original alerting rule expression like this is often a good starting point for further debugging. You could then proceed to refine the alerting expression into something that helps you pinpoint the problem better (e.g. by changing aggregation levels or removing filters).
 
 
+## Viewing Notifications in Mattermost
+
+By now, some alert notifications for the DemoServiceHighErrorRate and DemoServiceHighLatency alerts should have arrived in the #alerts channel on Mattermost (or Slack) as well:
+
+<img width="1086" alt="Screen Shot 2023-02-14 at 1 00 15 PM" src="https://user-images.githubusercontent.com/25653204/218819658-f0311a07-852d-4151-bfbf-fb249a1cc8ab.png">
+
+
+
+
+You can see how the templated title and body texts include a lot of the label and annotation data, as well as a link back to the alert-generating Prometheus server. Notifications for firing alerts are shown in red, while resolved ones are shown with a green color.
+
+In the notification example above, you can see that the demo service is currently experiencing a high error rate of 0.5% for GET requests on the /api/foo path and even higher error rates for two other path and method combinations. As a next step, you would likely consult your service's request logs, traces, or similar signal type to determine the exact nature of the problem.
 
 
 
