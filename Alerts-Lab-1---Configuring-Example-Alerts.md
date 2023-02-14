@@ -42,4 +42,129 @@ killall -HUP prometheus
 
 Navigate to your Prometheus server's status page at http://localhost:9090/targets and verify that the three demo service targets are being scraped successfully.
 
+## Configuring Alerting Rules
+
+Let's create a few example alerts for our demo service. These fall into two categories:
+
+Basic scrape health alerts:
+
+Alert when a single instance cannot be scraped.
+Alert when no instance at all can be scraped.
+Alert when the demo job's up metric is absent.
+
+
+Alerts for user-visible symptoms:
+
+Alert for paths with high request latencies.
+Alert for paths with high error rates.
+
+Save the following alerting rules as a file named demo-alerts.yml in the same directory as the main Prometheus configuration file:
+
+```yaml
+groups:
+- name: demo-service-alerts
+  rules:
+  # Alert (as a warning) when an individual instance cannot be scraped.
+  - alert: DemoServiceInstanceDown
+    expr: up{job="demo"} == 0
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      title: 'Instance {{ $labels.instance }} of {{ $labels.job }} down'
+      description: 'Unable to scrape instance {{ $labels.instance }} of {{ $labels.job }}.'
+
+  # Alert (as a critical alert) when no demo service instances at all can be scraped.
+  - alert: DemoServiceAllInstancesDown
+    expr: sum without(instance) (up{job="demo"}) == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      title: '{{ $labels.job }} all instances down'
+      description: 'Unable to scrape instance {{ $labels.instance }} of {{ $labels.job }}.'
+
+  # Alert when no demo service instances are present.
+  - alert: DemoServiceAbsent
+    expr: absent(up{job="demo"})
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      title: '{{ $labels.job }} is absent'
+      description: 'No instances of {{ $labels.job }} are being scraped.'
+
+  # Alert on path/method combinations with an error rate >0.5%.
+  - alert: DemoServiceHighErrorRate
+    expr: |
+      (
+        sum without(status, instance) (
+          rate(demo_api_request_duration_seconds_count{status=~"5..",job="demo"}[1m])
+        )
+      /
+        sum without(status, instance) (
+          rate(demo_api_request_duration_seconds_count{job="demo"}[1m])
+        ) * 100 > 0.5
+      )
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      title: 'High 5xx rate for {{ $labels.method }} on {{ $labels.path }}'
+      description: 'The 5xx error rate for path {{$labels.path}} with method {{ $labels.method }} in {{ $labels.job }} is {{ printf "%.2f" $value }}%.'
+
+  # Alert on path/method combinations with a 99th percentile latency >200ms.
+  - alert: DemoServiceHighLatency
+    expr: |
+      histogram_quantile(
+        0.99,
+        sum without(status, instance) (
+          rate(demo_api_request_duration_seconds_bucket{job="demo"}[5m])
+        )
+      ) > 0.2
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      title: 'High latency for {{ $labels.method }} on {{ $labels.path }}'
+      description: 'The 99th percentile latency for path {{$labels.path}} with method {{ $labels.method }} in {{ $labels.job }} is {{ printf "%.2f" $value }}s.'
+
+```
+
+
+We have chosen relatively short for durations of one minute here (or even 30s for DemoServiceAllInstancesDown) so that we can quickly get some firing alerts. Note that the DemoServiceHighErrorRate and DemoServiceHighLatency alerts above are written in such a way that they produce regularly changing firing output alerts as the underlying error rates and latencies change over time.
+
+Let's connect our Prometheus server to the alerts we just created.  Go ahead and load this rule file into Prometheus by adding a rule_files configuration directive to the top level of your Prometheus configuration file:
+
+```
+rule_files:
+  - demo-alerts.yml
+```
+
+The full Prometheus configuration now looks like this:
+
+```
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - demo-alerts.yml
+
+scrape_configs:
+  - job_name: 'demo'
+    static_configs:
+      - targets:
+        - 'localhost:8080'
+        - 'localhost:8081'
+        - 'localhost:8082'
+```
+
+Reload the Prometheus configuration by sending a HUP signal to the Prometheus process:
+
+```
+killall -HUP prometheus
+```
+
+
 
