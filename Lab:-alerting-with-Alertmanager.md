@@ -55,11 +55,86 @@ After clicking "Save", Mattermost will show you the URL of the newly created web
 
 ## Setting up the Alertmanager
 
+Alertmanager does not come with Prometheus by default so we need to install it.
+
 Let's download and run the Alertmanager with a configuration that sends all alerts to the #alerts channel in our Mattermost setup. We will use Alertmanager's Slack notification integration for this, as it is compatible with Mattermost's.
 
+Run this command to download Alertmanager v0.24.0 for Linux (see [the download page](https://prometheus.io/download/#alertmanager) for other versions):
 
+```bash
+wget https://github.com/prometheus/alertmanager/releases/download/v0.24.0/alertmanager-0.24.0.linux-amd64.tar.gz
+```
 
+Then, extract the tarball.  You can run this from the Desktop folder:
 
+```bash
+tar xvfz alertmanager-0.24.0.linux-amd64.tar.gz
+```
+
+Then, change into the extracted directory:
+
+```bash
+cd alertmanager-0.24.0.linux-amd64
+```
+
+Create (or replace) the file alertmanager.yml with the following content. You will need to replace the <webhook URL> placeholder in the configuration below with the webhook URL that Mattermost gave you earlier and you should have noted down:
+
+```yml
+route:
+  group_by: ['alertname', 'job']
+
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+
+  receiver: slack
+
+receivers:
+- name: slack
+  slack_configs:
+  - api_url: '<webhook URL>' # <––– REPLACE THIS!
+    channel: '#alerts'
+    # Also send notifications for resolved alerts.
+    send_resolved: true
+    # A message title that shows a summary of the alerts.
+    title: |-
+      [{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }} for {{ .CommonLabels.job }}
+      {{- if gt (len .CommonLabels) (len .GroupLabels) -}}
+        {{" "}}(
+        {{- with .CommonLabels.Remove .GroupLabels.Names }}
+          {{- range $index, $label := .SortedPairs -}}
+            {{ if $index }}, {{ end }}
+            {{- $label.Name }}="{{ $label.Value -}}"
+          {{- end }}
+        {{- end -}}
+        )
+      {{- end }}
+    # The message body that shows full label and annotation details for all alerts.
+    text: >-
+      {{ with index .Alerts 0 -}}
+        :chart_with_upwards_trend: *<{{ .GeneratorURL }}|Graph>*
+      {{ end }}
+
+      *Alert details*:
+
+      {{ range .Alerts -}}
+        *Alert:* {{ .Annotations.title }}{{ if .Labels.severity }} - `{{ .Labels.severity }}`{{ end }}
+      *Description:* {{ .Annotations.description }}
+      *Details:*
+        {{ range .Labels.SortedPairs }} • *{{ .Name }}:* `{{ .Value }}`
+        {{ end }}
+      {{ end }}
+
+# Inhibit notifications for individual down instances
+# when all instances are down for the same job.
+inhibit_rules:
+- source_matchers:
+  - alertname="DemoServiceAllInstancesDown"
+  target_matchers:
+  - alertname="DemoServiceInstanceDown"
+  equal:
+  - job
+```
 
 
 
