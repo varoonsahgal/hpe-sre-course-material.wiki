@@ -12,8 +12,6 @@ You can run three instances of the demo service by running these commands in 3 s
 docker run -p 8080:8080  varoon10/prometheus-demo-service
 docker run -p 8081:8080  varoon10/prometheus-demo-service
 docker run -p 8082:8080  varoon10/prometheus-demo-service
-
-
 ```
 
 Set the contents of your prometheus.yml Prometheus configuration file to:
@@ -41,5 +39,7 @@ Reload the Prometheus configuration by sending a HUP signal to the Prometheus pr
 ```code
 killall -HUP prometheus
 ```
+
+Navigate to your Prometheus server's status page at http://<machine-ip>:9090/targets and verify that the three demo service targets are being scraped successfully.
 
 
