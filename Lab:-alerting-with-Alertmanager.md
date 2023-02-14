@@ -175,8 +175,36 @@ Head to your Prometheus server's status page at http://localhost:9090/status and
 
 
 
+## Viewing Alerts in Alertmanager
 
 
+The Alertmanager's web UI is a great place to see all the alerts that are currently firing in the Prometheus servers connected to that particular Alertmanager. Head to http://localhost:9093/ to see all firing alerts that it has currently received from Prometheus. It should look something like this (depending on which alerts are currently firing):
+
+
+<img width="1035" alt="Screen Shot 2023-02-14 at 12 47 02 PM" src="https://user-images.githubusercontent.com/25653204/218816882-90420b25-a7e9-4c6c-b09b-47f97816e06a.png">
+
+
+The input field in the "Filter" tab lets you enter PromQL-style label matchers to only display alerts with specific label values. For example, you could enter alertname="DemoServiceHighErrorRate" to only show alerts with the name DemoServiceHighErrorRate:
+
+<img width="1066" alt="Screen Shot 2023-02-14 at 12 50 50 PM" src="https://user-images.githubusercontent.com/25653204/218817728-53ee91a5-ef2c-4be8-b679-3cc48a245734.png">
+
+
+The "Group" tab allows you to configure how to group the displayed alerts. By default, alerts are grouped by their group_by labels of the route they belong to. Using the "Enable custom grouping" checkbox, you can specify a manual list of label names to group the alerts by.
+
+You can also filter which receivers to show alerts for, as well as whether to also include silenced or inhibited alerts in the display.
+
+On an individual alert, you can click on the "Info" field to show the full annotation details:
+
+
+<img width="1103" alt="Screen Shot 2023-02-14 at 12 56 27 PM" src="https://user-images.githubusercontent.com/25653204/218818861-01bbe288-7dcd-4dbc-bdae-d1ce7dbd7734.png">
+
+You can also click on the "Source" link to show the underlying alerting PromQL expression in the Prometheus server that generated the alert:
+
+
+<img width="1056" alt="Screen Shot 2023-02-14 at 12 57 12 PM" src="https://user-images.githubusercontent.com/25653204/218819022-f3d3d103-b4b8-4a7d-9951-68ce19479ead.png">
+
+
+During an outage, inspecting the original alerting rule expression like this is often a good starting point for further debugging. You could then proceed to refine the alerting expression into something that helps you pinpoint the problem better (e.g. by changing aggregation levels or removing filters).
 
 
 
