@@ -1,4 +1,11 @@
 # Lab Overview
+
+
+Our Prometheus server is now evaluating and showing firing alerts based on the alerting rules we configured, but we are not getting any notifications for alerts yet. To send alert notifications, we will need to set up an Alertmanager and tell Prometheus to forward its alerts to it. 
+
+The Alertmanager will then allow us to route, group, throttle, and otherwise process the incoming stream of raw alerts into sensible notifications that you can consume as an operator.
+
+
 Receiving Alertmanager notifications via Slack is a very common setup.
 
 However, we want to use some open source software instead to avoid any licensing issues with Slack.
