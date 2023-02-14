@@ -152,6 +152,34 @@ By default, the Alertmanager will load its configuration file from the file aler
 The Alertmanager listens on port 9093 by default (this can be adjusted using the --web.listen-address flag). Head to http://localhost:9093/ to view its web-based user interface.
 
 
+## Pointing Prometheus to Alertmanager
+
+Next, we need to tell Prometheus where to find our Alertmanager, so it can send firing alerts to it.
+
+Add the following to the scrape_configs section in your prometheus.yml Prometheus configuration file (which should live at /etc/prometheus/prometheus.yml):
+
+```yaml
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets: ['localhost:9093']
+```
+
+Since we have edited the config file we need to restart the Prometheus server -  Reload the Prometheus configuration by sending a HUP signal to the Prometheus process:
+
+```bash
+killall -HUP prometheus
+```
+
+Head to your Prometheus server's status page at http://localhost:9090/status and verify that the "Alertmanagers" heading lists the configured Alertmanager endpoint.
+
+
+
+
+
+
+
+
 
 
 
