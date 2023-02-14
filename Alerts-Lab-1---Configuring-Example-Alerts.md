@@ -40,6 +40,6 @@ Reload the Prometheus configuration by sending a HUP signal to the Prometheus pr
 killall -HUP prometheus
 ```
 
-Navigate to your Prometheus server's status page at http://<machine-ip>:9090/targets and verify that the three demo service targets are being scraped successfully.
+Navigate to your Prometheus server's status page at http://localhost:9090/targets and verify that the three demo service targets are being scraped successfully.
 
 
