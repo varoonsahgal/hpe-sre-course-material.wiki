@@ -16,7 +16,30 @@ docker run -p 8082:8080  varoon10/prometheus-demo-service
 
 ```
 
-
 Set the contents of your prometheus.yml Prometheus configuration file to:
+
+```
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'demo'
+    static_configs:
+      - targets:
+        - 'localhost:8080'
+        - 'localhost:8081'
+        - 'localhost:8082'
+```
+
+This way we have multiple targets to scrape.
+
+This instructs Prometheus to scrape the three demo service targets every 15 seconds, and it also sets the global rule evaluation interval to the same duration.
+
+Reload the Prometheus configuration by sending a HUP signal to the Prometheus process:
+
+```code
+killall -HUP prometheus
+```
 
 
