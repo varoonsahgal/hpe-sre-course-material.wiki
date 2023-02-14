@@ -221,5 +221,43 @@ You can see how the templated title and body texts include a lot of the label an
 In the notification example above, you can see that the demo service is currently experiencing a high error rate of 0.5% for GET requests on the /api/foo path and even higher error rates for two other path and method combinations. As a next step, you would likely consult your service's request logs, traces, or similar signal type to determine the exact nature of the problem.
 
 
+## Setting Silences
+
+
+Sometimes you already know that you don't want to receive any more alerts of a particular kind for a given period of time. This could be because you are performing planned maintenance for a system or service, or because you are already aware of an ongoing incident and getting more alerts for it would be distracting. The Alertmanager web UI lets you create a temporary silence for this kind of situation. Silences mute a set of alerts based on a set of label matchers and a start and end time. After the end time is reached, the Alertmanager automatically expires the silence, which avoids accidentally muting alerts forever.
+
+Let's imagine that we are aware of high error rates in our demo service and are already looking into the problem. To avoid receiving further notifications for this issue while we are fixing things, let's create a one-hour silence for the DemoServiceHighErrorRate alert.
+
+Head to http://localhost:9093/#/silences and click on "New Silence":
+
+<img width="1048" alt="Screen Shot 2023-02-14 at 1 06 03 PM" src="https://user-images.githubusercontent.com/25653204/218820852-06c0c256-cabb-4c35-a401-635932222720.png">
+
+
+First we need to configure when our silence should start and when it should expire. By default, the "Start" field will contain the current time, and the "End" field will show a time in the future that changes depending on the "Duration" field (2h by default). Change the "Duration" field to 1h for a one-hour silence and note how the "End" field automatically updates as well:
+
+<img width="1083" alt="Screen Shot 2023-02-14 at 1 07 30 PM" src="https://user-images.githubusercontent.com/25653204/218821143-8f9a2e15-24e2-4114-8736-50bc397cc3de.png">
+
+
+Next, we need to provide a list of label matchers to tell Alertmanager which alerts to silence. We need to be careful here to avoid silencing unrelated alerts! To be safe, let's create a matcher both for the name of the alert (alertname="DemoServiceHighErrorRate" label) as well as the job name (job="demo"):
+
+<img width="1093" alt="Screen Shot 2023-02-14 at 1 10 59 PM" src="https://user-images.githubusercontent.com/25653204/218821803-83ea77dd-0b92-4d5b-9920-65e776e43fe5.png">
+
+You can enter anything you like in the "Creator" and "Comment" fields. These fields remind yourself or tell a colleague who created the silence and why.
+
+
+Click on "Preview Alerts" to see a list of currently firing alerts known to the Alertmanager that would be muted by this silence. 
+
+Previewing the to-be-silenced alerts can help reassure you that your label matchers are both sufficient and specific enough to silence the intended alerts, but not unrelated ones.
+
+Finally, click on "Create" to create the silence. You can now also confirm that you won't get any further notifications in Mattermost for the DemoServiceHighErrorRate alerts for one hour.
+
+
+
+
+
+
+
+
+
 
 
