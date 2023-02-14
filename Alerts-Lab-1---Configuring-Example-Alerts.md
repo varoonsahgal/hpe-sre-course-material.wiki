@@ -166,5 +166,23 @@ Reload the Prometheus configuration by sending a HUP signal to the Prometheus pr
 killall -HUP prometheus
 ```
 
+## Inspecting Alerts in the UI
+
+Head to http://localhost:9090/alerts to view the "Alerts" page on your Prometheus server. It should show you an overview of your configured alerting rules, along with a background color indicating whether a rule currently has no active alerts (green), pending alerts (orange), or firing alerts (red).
+
+
+<img width="1049" alt="Screen Shot 2023-02-14 at 3 03 01 PM" src="https://user-images.githubusercontent.com/25653204/218848792-ecf811d9-1132-439e-ae14-49957e09568a.png">
+
+
+Enable the "Show annotations" checkbox at the top right to include alert annotation details when expanding an alerting rule.
+
+Clicking on the name of an alerting rule will expand details for that rule. For example, click on the DemoServiceHighErrorRate rule to reveal its currently active alerts:
+
+<img width="1052" alt="Screen Shot 2023-02-14 at 3 03 34 PM" src="https://user-images.githubusercontent.com/25653204/218848906-7b5847cb-997f-4888-99f0-21a11c5182c4.png">
+
+
+In this example, there are two pending and two firing alerts (only a subset is shown in the screenshot). You can see the full labels, annotations, the output series' sample values, and the alert state for each active alert in this table.
+
+While Prometheus already shows alert information on this page, it is not sending that information anywhere yet. In the next sections, we will learn about Alertmanager and how to connect Prometheus to it to send notifications for your alerts.
 
 
