@@ -53,6 +53,9 @@ After clicking "Save", Mattermost will show you the URL of the newly created web
 
 
 
+## Setting up the Alertmanager
+
+Let's download and run the Alertmanager with a configuration that sends all alerts to the #alerts channel in our Mattermost setup. We will use Alertmanager's Slack notification integration for this, as it is compatible with Mattermost's.
 
 
 
