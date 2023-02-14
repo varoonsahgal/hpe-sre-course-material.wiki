@@ -9,7 +9,7 @@ We will create an #alerts channel in Mattermost as well as a webhook integration
 
 ## Running Mattermost in Docker
 
-```docker
+```bash
 docker run \
   -d \
   --name mattermost-preview \
