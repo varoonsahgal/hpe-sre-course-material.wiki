@@ -1,3 +1,11 @@
+# Overview
+
+You should already have Grafana running at http://localhost:3000/
+
+In this lab we will see how to connect Grafana for dashboarding to Prometheus using what's known as a data source.
+
+## Add a data source
+
 To query and visualize data from a Prometheus-compatible backend in a Grafana dashboard, we will first need to configure a Prometheus data source in Grafana.
 
 To do this, click on "Add your first data source" on the main Grafana page:
