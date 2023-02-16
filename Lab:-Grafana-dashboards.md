@@ -153,8 +153,10 @@ histogram_quantile(0.9, sum by(path, method, le) (rate(demo_api_request_duration
 Set the following panel options:
 
 Title: "90th percentile request duration"
+
 Unit: "Time > seconds (s)"
-Legend format: {{path}} - {{method}}
+
+Legend format: `{{path}} - {{method}}`
 
 Note that we are setting the unit to seconds, since the underlying histogram metric that we are querying tracks request durations in seconds, so the 90th percentile will also be reported in seconds.
 
