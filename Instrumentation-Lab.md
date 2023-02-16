@@ -36,4 +36,12 @@ func main() {
 }
 ```
 
+This minimal example only uses the promhttp package from the Go instrumentation client library so far. This package helps us expose Prometheus metrics registries over HTTP to Prometheus.
+
+The promhttp.Handler() function returns a Go HTTP handler that automatically exposes the metrics of the client library's global default registry. We then register this handler with an HTTP server listening on port 8080.
+
+Let's see what metrics output this program produces.
+
+ Fetch the client library dependencies:
+
 
