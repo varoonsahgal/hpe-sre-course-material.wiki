@@ -1,3 +1,5 @@
+# Note: this lab is not necessary as we have Grafana already running on the virtual machines for you
+
 In this training, we will use [Docker](https://www.docker.com/) to run Grafana, as this keeps the setup process simple and interoperable.
 
  Download and run Grafana 8.3.4 using Docker:
