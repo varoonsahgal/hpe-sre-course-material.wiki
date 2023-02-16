@@ -54,7 +54,7 @@ go get ./...
 Run the program:
 
 ```go
-go run ./minimal
+go run ./main.go
 ```
 
 When navigating to http://localhost:8085/metrics, you should see something like this:
@@ -153,7 +153,7 @@ In addition to prometheus.MustRegister(), there is also a prometheus.Register() 
 Run the program:
 
 ```go
-go run ./custom-metric
+go run ./main.go
 ```
 
 You should now see the new custom metric in the output on http://localhost:8085/metrics:
