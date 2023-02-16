@@ -101,7 +101,66 @@ promhttp_*: Metrics from the promhttp helper package that track the handling of 
 
 While these default metrics can be very useful, you may have situations where you want more control and only expose your own custom metrics. You can do that with non-global registries.
 
+# Adding a Custom Metric
 
+Let's add our own custom gauge metric that exposes the current temperature.
+
+Create a new file custom-metric/main.go with the following contents:
+
+```go
+package main
+
+import (
+	"log"
+	"net/http"
+
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+)
+
+func main() {
+	// Create a gauge metric without any label dimensions.
+	temp := prometheus.NewGauge(prometheus.GaugeOpts{
+		Name: "home_temperature_celsius",
+		Help: "The current temperature in degrees Celsius.",
+	})
+
+	// Register the metric with the default registry.
+	prometheus.MustRegister(temp)
+
+	// Set the gauge's value to 42.
+	temp.Set(42)
+
+	// Expose the metrics on /metrics on port 8080.
+	http.Handle("/metrics", promhttp.Handler())
+	log.Fatalln(http.ListenAndServe(":8085", nil))
+}
+```
+
+
+A few more things are happening now in addition to our initial example:
+
+1. We use the prometheus.NewGauge() function to create a custom gauge metric object with the metric name home_temperature_celsius and a human-readable help string.
+2. We register the metric object with the default registry using the prometheus.MustRegister() function.
+3. We set the value of the gauge to 42 by calling the Set() method on it.
+4. We expose the default registry over HTTP as before.
+
+In addition to prometheus.MustRegister(), there is also a prometheus.Register() function which returns an error instead of panicking in case a metric cannot be added (for example, if a metric with the same name has been registered previously).
+
+Run the program:
+
+```go
+go run ./custom-metric
+```
+
+You should now see the new custom metric in the output on http://localhost:8085/metrics:
+
+
+```go
+# HELP home_temperature_celsius The current temperature in degrees Celsius.
+# TYPE home_temperature_celsius gauge
+home_temperature_celsius 42
+```
 
 
 
