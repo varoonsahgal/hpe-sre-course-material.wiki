@@ -20,7 +20,7 @@ From the list of possible data source types, choose "Prometheus" (note that you 
 
 
 
-In the resulting settings dialog, set the "Name" field to "HPE Demo Prometheus" and the URL field to . This points the data source at the public PromLabs demo Prometheus server that contains some data we can work with.
+In the resulting settings dialog, set the "Name" field to "HPE Demo Prometheus" and the URL field to http://localhost:9090/ . This points the data source at the public PromLabs demo Prometheus server that contains some data we can work with.
 
 You can keep all other fields with their default values
 
