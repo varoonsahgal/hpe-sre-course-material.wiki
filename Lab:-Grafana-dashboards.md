@@ -123,6 +123,8 @@ Then, save the dashboard again by clicking "Save":
 
 To flesh out our dashboard a bit, let's add two more graphs to it that also show the error rates and request duration distribution for the demo service.
 
+### Graphing the error rate
+
 Add a second graph panel just like the first one, but set the PromQL query to:
 
 ```code
