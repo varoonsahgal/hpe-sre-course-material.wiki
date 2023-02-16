@@ -98,6 +98,7 @@ go_*: Metrics about the Go runtime, such as garbage collection durations, the nu
 process_*: Generic process-related metrics, such as the process' resident memory usage, the number of open file descriptors, and so on. These are fairly standardized across the official client libraries for different languages.
 
 promhttp_*: Metrics from the promhttp helper package that track the handling of metrics exposition requests.
+
 While these default metrics can be very useful, you may have situations where you want more control and only expose your own custom metrics. We will learn how to do that later with non-global registries.
 
 
