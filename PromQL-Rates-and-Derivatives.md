@@ -74,6 +74,53 @@ Hint: A single CPU core can spend at most 1 second per second in a given CPU mod
 2. Build a query that calculates by how much the gauge metric process_resident_memory_bytes is going up or down per second for all monitored processes, averaged over the last minute.
 
 
+## Aggregating Over Dimensions
+
+Prometheus' time series data can be highly dimensional. That is helpful for drilling down into details, but often we want to aggregate over dimensions to get a less detailed view. To achieve this, Prometheus offers a number of aggregation operators (sum, avg, min, max, and more). Note that these operators do not aggregate over time, but across multiple series at each point in time.
+
+For example, if we wanted to know the total number of requests that our demo service is handling per second, we could first calculate the individual per-series rates, and then sum up those rates:
+
+```go
+# A single aggregated series over all dimensions.
+sum(
+  # Many series, representing the individual rates for each dimension.
+  rate(demo_api_request_duration_seconds_count{job="demo"}[5m])
+)
+```
+
+This sums up all individual rates into a single total rate series for the service.  Run this in the expression browser for Prometheus.
+
+However, typically we want to preserve some dimensions. For example, we might want to calculate total rates broken out by instance and path, but not care about individual method or status values. To do that, we can add a without() modifier to the sum() aggregator that lists the labels we want to aggregate away (exclude-list approach):
+
+```go
+sum without(method, status) (rate(demo_api_request_duration_seconds_count{job="demo"}[5m]))
+```
+
+This is equivalent to using the by() modifier with the opposite set of labels (the ones you want to keep) as an include-list approach:
+
+```go
+sum by(instance, path, job) (rate(demo_api_request_duration_seconds_count{job="demo"}[5m]))
+```
+
+The resulting sum is now grouped by instance, path, and job - note that you may have to change the job label - and expression browser will give you suggestions for what to change it to:
+
+
+<img width="1353" alt="Screen Shot 2023-02-16 at 10 55 34 AM" src="https://user-images.githubusercontent.com/25653204/219418977-678b3c01-05aa-4ef2-b7c7-166db94a6915.png">
+
+
+You now know how to aggregate over selected dimensions.
+
+## Exercises:
+
+1. Build a query that calculates the sum total memory usage (metric process_resident_memory_bytes) of all processes that the demo Prometheus server is monitoring, split out by job.
+
+2. Build a query that calculates how many different CPU modes (mode label) the demo_cpu_usage_seconds_total metric has.
+
+Hint: Think about how you can nest different aggregation operators to achieve this.
+
+3. Build a query that calculates the number of time series per job and metric name.
+
+Hint: You'll first need to select all series as a basis for the calculation.
 
 
 
