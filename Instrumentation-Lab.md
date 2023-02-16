@@ -3,6 +3,9 @@ Here we will get some practice instrumenting a simple Go application.
 
 Let's start with a minimal example of a Go program that just exposes the client library's default registry on the /metrics path on port 8085, without tracking any custom metrics yet.
 
+A metrics registry is just a "bag" of metrics that should all be exposed together as part of a scrape.
+For example, you could create a counter and a gauge metric object, register them both with the client library's default registry, and then expose all metrics in that registry on the HTTP path /metrics. You can also call methods on the metric objects to update their current state (for example, incrementing a counter or setting the absolute value of a gauge).
+
 We will keep all of our Go instrumentation examples in a common parent directory (instrumentation-examples), to ease Go dependency handling.
 
 Create the instrumentation-examples directory for your Go examples and switch to it:
