@@ -137,8 +137,10 @@ This calculates the 5xx error rate for each path and method combination
 Now set the following panel options, similar to before:
 
 Title: "Error rate"
+
 Unit: "Throughput > requests/sec (rps)"
-Legend format: {{path}} - {{method}}
+
+Legend format: `{{path}} - {{method}}`
 
 ## Graphing the 90th percentile request duration
 
