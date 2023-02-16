@@ -32,7 +32,7 @@ import (
 func main() {
 	// Serve the default Prometheus metrics registry over HTTP on /metrics.
 	http.Handle("/metrics", promhttp.Handler())
-	log.Fatalln(http.ListenAndServe(":8080", nil))
+	log.Fatalln(http.ListenAndServe(":8085", nil))
 }
 ```
 
@@ -42,6 +42,64 @@ The promhttp.Handler() function returns a Go HTTP handler that automatically exp
 
 Let's see what metrics output this program produces.
 
- Fetch the client library dependencies:
+Fetch the client library dependencies:
+
+```go
+go get ./...
+```
+
+Run the program:
+
+```go
+go run ./minimal
+```
+
+When navigating to http://localhost:8085/metrics, you should see something like this:
+
+```go
+# HELP go_gc_duration_seconds A summary of the pause duration of garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 0
+go_gc_duration_seconds{quantile="0.25"} 0
+go_gc_duration_seconds{quantile="0.5"} 0
+go_gc_duration_seconds{quantile="0.75"} 0
+go_gc_duration_seconds{quantile="1"} 0
+go_gc_duration_seconds_sum 0
+go_gc_duration_seconds_count 0
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 8
+
+# [...omitted lines...]
+
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.62504608706e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.112686592e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19
+# HELP promhttp_metric_handler_requests_in_flight Current number of scrapes being served.
+# TYPE promhttp_metric_handler_requests_in_flight gauge
+promhttp_metric_handler_requests_in_flight 1
+# HELP promhttp_metric_handler_requests_total Total number of scrapes by HTTP status code.
+# TYPE promhttp_metric_handler_requests_total counter
+promhttp_metric_handler_requests_total{code="200"} 0
+promhttp_metric_handler_requests_total{code="500"} 0
+promhttp_metric_handler_requests_total{code="503"} 0
+```
+
+As you can see, even the minimal example program already outputs a lot of metrics. This is because the Go client library registers a number of generic default metrics about the process and runtime in the global default metrics registry that we are exposing. These have different prefixes:
+
+go_*: Metrics about the Go runtime, such as garbage collection durations, the number of currently present goroutines, and so on. These are specific to the Go client library, and client libraries for other languages may expose other runtime-specific metrics for their respective language.
+process_*: Generic process-related metrics, such as the process' resident memory usage, the number of open file descriptors, and so on. These are fairly standardized across the official client libraries for different languages.
+promhttp_*: Metrics from the promhttp helper package that track the handling of metrics exposition requests.
+While these default metrics can be very useful, you may have situations where you want more control and only expose your own custom metrics. We will learn how to do that later with non-global registries.
+
+
+
+
 
 
