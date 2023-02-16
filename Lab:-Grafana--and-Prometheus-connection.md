@@ -34,7 +34,8 @@ Press "Save & test":
 
 You should see a confirmation message stating that the data source is working:
 
-<img width="970" alt="Screen Shot 2023-02-12 at 12 08 56 PM" src="https://user-images.githubusercontent.com/25653204/218325753-e69da11c-a85f-4449-9049-4743e25b84a1.png">
+<img width="1052" alt="Screen Shot 2023-02-16 at 9 27 10 AM" src="https://user-images.githubusercontent.com/25653204/219391914-a0712dbb-4bdb-41c3-9dcc-b4386a736828.png">
+
 
 
 Congrats! Now we are ready to build our first dashboard using the Prometheus data source.
