@@ -94,7 +94,9 @@ promhttp_metric_handler_requests_total{code="503"} 0
 As you can see, even the minimal example program already outputs a lot of metrics. This is because the Go client library registers a number of generic default metrics about the process and runtime in the global default metrics registry that we are exposing. These have different prefixes:
 
 go_*: Metrics about the Go runtime, such as garbage collection durations, the number of currently present goroutines, and so on. These are specific to the Go client library, and client libraries for other languages may expose other runtime-specific metrics for their respective language.
+
 process_*: Generic process-related metrics, such as the process' resident memory usage, the number of open file descriptors, and so on. These are fairly standardized across the official client libraries for different languages.
+
 promhttp_*: Metrics from the promhttp helper package that track the handling of metrics exposition requests.
 While these default metrics can be very useful, you may have situations where you want more control and only expose your own custom metrics. We will learn how to do that later with non-global registries.
 
