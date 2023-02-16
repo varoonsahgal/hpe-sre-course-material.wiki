@@ -10,12 +10,14 @@ To query and visualize data from a Prometheus-compatible backend in a Grafana da
 
 To do this, click on "Add your first data source" on the main Grafana page:
 
-<img width="975" alt="Screen Shot 2023-02-12 at 12 00 28 PM" src="https://user-images.githubusercontent.com/25653204/218325328-28409dc9-4b6f-4eee-9d26-615e07e65ffc.png">
+<img width="1096" alt="Screen Shot 2023-02-16 at 9 25 22 AM" src="https://user-images.githubusercontent.com/25653204/219391445-04ea5e92-a764-4aae-aee7-e7b0d6c07868.png">
+
 
 
 From the list of possible data source types, choose "Prometheus" (note that you can connect many data sources to Grafana as it's really the dashboarding/view layer):
 
-<img width="972" alt="Screen Shot 2023-02-12 at 12 00 04 PM" src="https://user-images.githubusercontent.com/25653204/218325314-62118a56-944b-4b26-b38d-ef8e597dd5ae.png">
+<img width="1089" alt="Screen Shot 2023-02-16 at 9 25 49 AM" src="https://user-images.githubusercontent.com/25653204/219391563-99dbd82a-4007-4452-8bde-8020efee22f9.png">
+
 
 
 In the resulting settings dialog, set the "Name" field to "HPE Demo Prometheus" and the URL field to . This points the data source at the public PromLabs demo Prometheus server that contains some data we can work with.
@@ -28,7 +30,7 @@ Take a minute to explore the other options (cookies, authentication, TLS, header
 
 Press "Save & test":
 
-<img width="670" alt="Screen Shot 2023-02-12 at 12 08 35 PM" src="https://user-images.githubusercontent.com/25653204/218325735-73ae2d55-f950-43c9-88f7-e972dbc4fa04.png">
+<img width="647" alt="Screen Shot 2023-02-16 at 9 26 18 AM" src="https://user-images.githubusercontent.com/25653204/219391683-ab6ab4ae-fa5e-4e35-a8db-a6af3840932a.png">
 
 You should see a confirmation message stating that the data source is working:
 
