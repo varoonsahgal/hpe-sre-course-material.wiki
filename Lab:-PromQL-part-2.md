@@ -194,7 +194,7 @@ FYI (not a hint) - in case you were wondering, `process_resident_memory_bytes` i
 
 2. Build a query that shows all HTTP handlers (handler label on the prometheus_http_requests_total metric) within the Prometheus server that have received no queries at all in the last 5 minutes.
 
-## Set Operations
+# Set Operations
 
 Often you need to filter or merge one set of time series with another set. For this, Prometheus provides three set binary operators that work between instant vectors:
 
