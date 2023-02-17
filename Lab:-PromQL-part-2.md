@@ -236,6 +236,12 @@ There is also an unless operator, which only keeps series from the left-hand sid
 
 You now know how to build set intersections, unions, and differences out of labeled time series.
 
+## Exercises
+
+1. Build a query that shows the demo API 95th percentile latency in seconds split out by path, method, status (averaged over 5 minutes), unless a dimensional combination receives less than 1 request per second (averaged over 5 minutes).
+
+
+
 
 
 
