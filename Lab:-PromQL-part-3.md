@@ -1,6 +1,6 @@
 ## Inspecting scrape health
 
-In this step, we will learn how inspect the scrape health of our instances over time.
+Let's learn how to inspect the scrape health of our instances over time.
 
 Whenever Prometheus scrapes a target, it stores a synthetic sample with the metric name up and the job and instance labels of the scraped instance. If the scrape was successful, the value of the sample is set to 1. It is set to 0 if the scrape fails. Thus, we can easily query which instances are currently "up" or "down" by querying for:
 
