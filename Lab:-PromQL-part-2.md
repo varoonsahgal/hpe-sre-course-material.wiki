@@ -241,6 +241,60 @@ You now know how to build set intersections, unions, and differences out of labe
 1. Build a query that shows the demo API 95th percentile latency in seconds split out by path, method, status (averaged over 5 minutes), unless a dimensional combination receives less than 1 request per second (averaged over 5 minutes).
 
 
+# Working with Timestamp Metrics
+
+In this section, we will learn how to make use of metrics that contain timestamps.
+
+Components in the Prometheus ecosystem frequently expose timestamps. For example, this might be the last time that a batch job completed successfully, the last time a configuration file was reloaded successfully, or when a machine was booted. By convention, times are represented as [Unix timestamps](https://en.wikipedia.org/wiki/Unix_time) in seconds since January 1, 1970 UTC.
+
+For example, the demo service exposes the last time when a simulated batch job succeeded:
+
+```go
+demo_batch_last_success_timestamp_seconds{job="demo-service"}
+```
+
+This batch job is simulated to be run once per minute, but fails in 25% of all attempts. In the failure case, the demo_batch_last_success_timestamp_seconds metric keeps its last value until another successful run occurs.
+
+If you graph the raw timestamp, it will look somewhat like this:
+<img width="1157" alt="Screen Shot 2023-02-17 at 8 30 34 AM" src="https://user-images.githubusercontent.com/25653204/219665680-3fc2701e-6231-4b13-8b3a-35328d4d902b.png">
+
+
+As you can see, the raw timestamp value is usually not very useful by itself. Instead, you often want to know how old the timestamp value is, so you can spot batch jobs that are long overdue. A common pattern is to subtract the timestamp in the metric from the current time, as provided by the time() function:
+
+```go
+time() - demo_batch_last_success_timestamp_seconds{job="demo"}
+```
+
+This yields the time in seconds since the last successful batch job run:
+
+
+<img width="1174" alt="Screen Shot 2023-02-17 at 8 32 03 AM" src="https://user-images.githubusercontent.com/25653204/219665977-99863735-c5c6-400e-a8d2-5267259862a4.png">
+
+If you wanted to convert this age from seconds into hours, you could divide the result by 3600:
+
+```go
+(time() - demo_batch_last_success_timestamp_seconds{job="demo"}) / 3600
+```
+
+An expression like this is useful for both graphing and alerting. When visualizing the timestamp age like above, you receive a sawtooth graph, with linearly increasing lines and regular resets to 0 when the batch job completes successfully. If a sawtooth spike gets too large, this indicates a batch job that has not completed in a long time. You can also alert on this by adding a > threshold filter to the expression and alerting on the resulting time series.
+
+To simply list instances for which the batch job has not completed in the last 1.5 minutes, you can run the following query:
+
+```go
+time() - demo_batch_last_success_timestamp_seconds{job="demo"} > 1.5 * 60
+```
+
+<img width="1636" alt="Screen Shot 2023-02-17 at 8 34 21 AM" src="https://user-images.githubusercontent.com/25653204/219666473-2cd3160f-9f0b-4ea3-a25d-aea4d2ef05b6.png">
+
+You now know how to transform raw timestamp metrics into relative ages, which is helpful both for graphing and alerting.
+
+## Exercises
+
+1. Build a query that shows the number of processed bytes (demo_batch_last_run_processed_bytes) for demo batch jobs that have had successful runs within the last 60 seconds.
+
+
+2. Build a query that shows batch jobs for which the last run was successful (in addition to demo_batch_last_success_timestamp_seconds, there is a demo_batch_last_run_timestamp_seconds metric that gets updated on every run of the batch job, regardless of whether a run was successful or not).
+
 
 
 
