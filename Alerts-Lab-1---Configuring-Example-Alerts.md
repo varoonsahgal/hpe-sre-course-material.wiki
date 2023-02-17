@@ -138,7 +138,7 @@ Let's connect our Prometheus server to the alerts we just created.  Go ahead and
 
 ```
 rule_files:
-  - demo-alerts.yml
+  - 'demo-alerts.yml'
 ```
 
 The full Prometheus configuration now looks like this:
@@ -149,7 +149,7 @@ global:
   evaluation_interval: 15s
 
 rule_files:
-  - demo-alerts.yml
+  - 'demo-alerts.yml'
 
 scrape_configs:
   - job_name: 'demo'
