@@ -27,13 +27,6 @@ rate() and related functions have two behaviors that are important to understand
 
 Counter metrics can reset to 0 when a scraped process restarts, but rate() automatically handles this by assuming that any decrease in a counter value is a reset. It can then adjust subsequent samples for this.
 Rates are extrapolated from the first and last samples under the window boundary to the actual window edges. Thus you may get non-integer rates even for counters that only increase by integer amounts.
-The diagram below illustrates these aspects:
-
-<img width="843" alt="Screen Shot 2023-02-13 at 3 44 28 AM" src="https://user-images.githubusercontent.com/25653204/218411124-e74f585f-9280-4ee6-8a77-2702e7d058a9.png">
-
-
-
-<img width="879" alt="Screen Shot 2023-02-13 at 3 47 01 AM" src="https://user-images.githubusercontent.com/25653204/218411711-4e74151e-f3e2-467d-a24b-5da7fe795a76.png">
 
 
 
