@@ -2,19 +2,11 @@
 
 In this lab,  we will scrape a demo service and then configure example alerting rules for it. 
 
-We have a demo service in a Docker image that you can run locally.
+Prometheus uses a yaml file for its configuration - the filename is prometheus.yml.
 
-Let's scrape three instances of our local demo service that exposes synthetic metrics about HTTP API calls, resource usage, and more.
+Go ahead and create a directory locally  - you can name it whatever you want.  Inside that directory, create the prometheus.yml file.
 
-You can run three instances of the demo service by running these commands in 3 separate windows
-
-```code
-docker run -p 8080:8080  varoon10/prometheus-demo-service
-docker run -p 8081:8080  varoon10/prometheus-demo-service
-docker run -p 8082:8080  varoon10/prometheus-demo-service
-```
-
-Set the contents of your prometheus.yml Prometheus configuration file to:
+Set the contents of your prometheus.yml configuration file to:
 
 ```
 global:
@@ -29,6 +21,30 @@ scrape_configs:
         - 'localhost:8081'
         - 'localhost:8082'
 ```
+
+
+First off, to run prometheus locally we can use Docker to do so easily.   
+
+```code
+docker run \
+    -p 9090:9090 \
+    -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
+    prom/prometheus
+```
+
+We have a demo service in a Docker image that you can run locally.
+
+Let's scrape three instances of our local demo service that exposes synthetic metrics about HTTP API calls, resource usage, and more.
+
+You can run three instances of the demo service by running these commands in 3 separate windows
+
+```code
+docker run -p 8080:8080  varoon10/prometheus-demo-service
+docker run -p 8081:8080  varoon10/prometheus-demo-service
+docker run -p 8082:8080  varoon10/prometheus-demo-service
+```
+
+
 
 This way we have multiple targets to scrape.
 
