@@ -6,7 +6,11 @@ Prometheus uses a yaml file for its configuration - the filename is prometheus.y
 
 Go ahead and create a directory locally  - you can name it whatever you want.  Inside that directory, create the prometheus.yml file.
 
-Set the contents of your prometheus.yml configuration file to:
+Set the contents of your prometheus.yml configuration file to what's below.
+
+Note that instead of pointing to localhost:8080 we point to the docker internal host since the targets that we want to scrape are running outside of the Prometheus container.  
+
+So, the Prometheus Docker container will not recognize those if we refer to them by localhost, hence we need to use host.docker.internal instead.
 
 ```
 global:
@@ -16,14 +20,11 @@ global:
 scrape_configs:
   - job_name: 'demo'
     static_configs:
-      - targets:
-        - 'localhost:8080'
-        - 'localhost:8081'
-        - 'localhost:8082'
+      - targets: ['host.docker.internal:8080', 'host.docker.internal:8081', `host.docker.internal:8082`]
 ```
 
 
-First off, to run prometheus locally we can use Docker to do so easily.   
+First off, to run Prometheus locally we can use Docker to do so easily.   
 
 ```code
 docker run \
@@ -50,11 +51,13 @@ This way we have multiple targets to scrape.
 
 This instructs Prometheus to scrape the three demo service targets every 15 seconds, and it also sets the global rule evaluation interval to the same duration.
 
-Reload the Prometheus configuration by sending a HUP signal to the Prometheus process:
+You  may have to restart the Prometheus container by doing a CTRL-C and re-running the same `docker run` command from earlier such that it recognizes and scrapes the targets it points to in the prometheus.yml file.
 
+<!---
 ```code
 killall -HUP prometheus
 ```
+-->
 
 Navigate to your Prometheus server's status page at http://localhost:9090/targets and verify that the three demo service targets are being scraped successfully.
 
