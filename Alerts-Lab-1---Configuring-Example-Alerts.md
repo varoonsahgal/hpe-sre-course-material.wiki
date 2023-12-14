@@ -63,7 +63,7 @@ Navigate to your Prometheus server's status page at http://localhost:9090/target
 
 ## Configuring Alerting Rules
 
-Let's create a few example alerts for our demo service. These fall into two categories:
+Let's create some sample alerts for our demo service. These fall into two categories:
 
 Basic scrape health alerts:
 
@@ -149,7 +149,6 @@ groups:
       description: 'The 99th percentile latency for path {{$labels.path}} with method {{ $labels.method }} in {{ $labels.job }} is {{ printf "%.2f" $value }}s.'
 
 ```
-
 
 We have chosen relatively short for durations of one minute here (or even 30s for DemoServiceAllInstancesDown) so that we can quickly get some firing alerts. Note that the DemoServiceHighErrorRate and DemoServiceHighLatency alerts above are written in such a way that they produce regularly changing firing output alerts as the underlying error rates and latencies change over time.
 
