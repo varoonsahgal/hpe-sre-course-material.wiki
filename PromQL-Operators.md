@@ -6,8 +6,8 @@ PromQL gives us a number of comparison operators that we can use with our time s
 * != : not equal to
 * < : less than
 * <= : less than or equal to
-* > : greater than
-* >= : greater than or equal to
+* \> : greater than
+* \>= : greater than or equal to
 
 ## Using comparison operators with time series data
 
