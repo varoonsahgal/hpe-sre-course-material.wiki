@@ -1,23 +1,31 @@
 # Lab Overview
+
+> :memo: **Note:** You will need to have Go installed for this lab
+
+You can download Go from [here](https://go.dev/doc/install)
+
 Here we will get some practice instrumenting a simple Go application.
 
-Let's start with a minimal example of a Go program that just exposes the client library's default registry on the /metrics path on port 8085, without tracking any custom metrics yet.
+Let's start with a simple Go program that just exposes the client library's default registry on the /metrics path on port 8085.
 
-A metrics registry is just a "bag" of metrics that should all be exposed together as part of a scrape.
-For example, you could create a counter and a gauge metric object, register them both with the client library's default registry, and then expose all metrics in that registry on the HTTP path /metrics. You can also call methods on the metric objects to update their current state (for example, incrementing a counter or setting the absolute value of a gauge).
+A metrics registry is just a collection of metrics that should all be exposed together as part of a scrape.
 
-We will keep all of our Go instrumentation examples in a common parent directory (instrumentation-examples), to ease Go dependency handling.
+For example, you could create a counter and a gauge metric object, register them both with the client library's default registry, and then expose all metrics in that registry on the HTTP path /metrics. 
 
-Create the instrumentation-examples directory for your Go examples and switch to it:
+You can also call methods on the metric objects to update their current state (for example - incrementing a counter).
+
+We will keep all of our Go instrumentation examples in a common parent directory (instr-example), to ease Go dependency handling.
+
+Create the instr-example directory for your Go examples and switch to it:
 
 ```code
-mkdir instrumentation-examples && cd instrumentation-examples
+mkdir instr-example && cd instr-example
 ```
 
 Initialize the Go module configuration in this new directory:
 
 ```code
-go mod init instrumentation-examples
+go mod init instr-example
 ```
 
 Within this directory, save the following in a file named minimal/main.go:
@@ -41,7 +49,7 @@ func main() {
 
 This minimal example only uses the promhttp package from the Go instrumentation client library so far. This package helps us expose Prometheus metrics registries over HTTP to Prometheus.
 
-The promhttp.Handler() function returns a Go HTTP handler that automatically exposes the metrics of the client library's global default registry. We then register this handler with an HTTP server listening on port 8080.
+The promhttp.Handler() function returns a Go HTTP handler that automatically exposes the metrics of the client library's global default registry. We then register this handler with an HTTP server listening on port 8085.
 
 Let's see what metrics output this program produces.
 
@@ -124,17 +132,17 @@ import (
 func main() {
 	// Create a gauge metric without any label dimensions.
 	temp := prometheus.NewGauge(prometheus.GaugeOpts{
-		Name: "home_temperature_celsius",
-		Help: "The current temperature in degrees Celsius.",
+		Name: "home_temperature_fahrenheit",
+		Help: "The current temperature in degrees Fahrenheit.",
 	})
 
 	// Register the metric with the default registry.
 	prometheus.MustRegister(temp)
 
-	// Set the gauge's value to 42.
-	temp.Set(42)
+	// Set the gauge's value to 75.
+	temp.Set(75)
 
-	// Expose the metrics on /metrics on port 8080.
+	// Expose the metrics on /metrics on port 8085.
 	http.Handle("/metrics", promhttp.Handler())
 	log.Fatalln(http.ListenAndServe(":8085", nil))
 }
@@ -143,9 +151,9 @@ func main() {
 
 A few more things are happening now in addition to our initial example:
 
-1. We use the prometheus.NewGauge() function to create a custom gauge metric object with the metric name home_temperature_celsius and a human-readable help string.
+1. We use the prometheus.NewGauge() function to create a custom gauge metric object with the metric name home_temperature_fahrenheit and a human-readable help string.
 2. We register the metric object with the default registry using the prometheus.MustRegister() function.
-3. We set the value of the gauge to 42 by calling the Set() method on it.
+3. We set the value of the gauge to 75 by calling the Set() method on it.
 4. We expose the default registry over HTTP as before.
 
 In addition to prometheus.MustRegister(), there is also a prometheus.Register() function which returns an error instead of panicking in case a metric cannot be added (for example, if a metric with the same name has been registered previously).
@@ -160,9 +168,9 @@ You should now see the new custom metric in the output on http://localhost:8085/
 
 
 ```go
-# HELP home_temperature_celsius The current temperature in degrees Celsius.
-# TYPE home_temperature_celsius gauge
-home_temperature_celsius 42
+# HELP home_temperature_fahrenheit The current temperature in degrees Fahrenheit.
+# TYPE home_temperature_fahrenheit gauge
+home_temperature_fahrenheit 75
 ```
 
 
