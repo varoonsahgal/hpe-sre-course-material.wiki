@@ -34,9 +34,9 @@ Give it a few minutes for the database initialization of Mattermost to complete.
 
 ## Create a local account in Mattermost
 
-First off, create an account in your local installation with the email alertmanager@hpe.com, the username alertmanager, and the password alertmanager (these details don't matter and you can choose other values if you like).
+1. Create an account in your local installation with the email alerts@walmart.com. For username and password, just go ahead and put in your name for both - these details don't matter and you can choose other values if you like.
 
-Second, create an organization named "Demo Organization"
+2. Create an organization named "Test Org"
 
 Confirm your Mattermost server's URL. The default of http://localhost:8065 should already be correct here.
 
