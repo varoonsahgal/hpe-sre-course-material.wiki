@@ -44,50 +44,59 @@ It will take a couple of minutes for the database initialization of Mattermost t
 
 
 
-Confirm your Mattermost server's URL. The default of http://localhost:8065 should already be correct here.
+3. Confirm your Mattermost server's URL. The default of http://localhost:8065 should already be correct here.
 
-Skip the question about how you plan on using Mattermost...as well as the question about tools
+4. Skip the question about how you plan on using Mattermost and the question about tools.
 
-To add an incoming webhook for the #alerts channel that the Alertmanager can use to send notifications, open the main menu at the top left and select "Integrations":
+5. Let's go ahead and create a channel in Mattermost just like we would in Slack. Go ahead and name the channel #walmart-alerts 
 
-<img width="1032" alt="Screen Shot 2023-02-14 at 8 47 41 AM" src="https://user-images.githubusercontent.com/25653204/218756798-343e025a-2b07-40f6-ae52-4c6beeb26f66.png">
-
-Select the "incoming webhook" integration type:
-
-<img width="1032" alt="Screen Shot 2023-02-14 at 8 48 52 AM" src="https://user-images.githubusercontent.com/25653204/218757116-ccf7f0a8-0c07-40a4-bd99-3d1b15673d2e.png">
-
-Then, click "Add Incoming Webhook"
-
-Finally, set the title of the new webhook to "Alertmanager" and set its default channel to #alerts - and click Save at the bottom:
-
-<img width="1037" alt="Screen Shot 2023-02-14 at 8 49 44 AM" src="https://user-images.githubusercontent.com/25653204/218757316-045fc571-aa48-45b1-bb5a-9849097263e7.png">
-
-After clicking "Save", Mattermost will show you the URL of the newly created webhook - Note down this URL, as we will use it in our Alertmanager configuration in the next step.
+<img width="1166" alt="Screenshot 2024-01-21 at 10 24 53 AM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/beed758e-db3f-46b7-b09b-4f74f3ff013f">
 
 
+6. Click Finish Setup on the next page:
 
-## Setting up the Alertmanager
+<img width="706" alt="Screenshot 2024-01-21 at 10 27 44 AM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/2a2ead69-c338-4d7a-b48f-dab5e569821a">
+
+
+7. We want to connect Prometheus Alertmanager to Mattermost such that our alerts can send out notifications.  For that, we will need what's called an _incoming webhook_ in Mattermost.  
+
+To add an incoming webhook for the #walmart-alerts channel that the Alertmanager can use to send notifications, open the main menu at the top left and select "Integrations":
+
+<img width="834" alt="Screenshot 2024-01-21 at 10 31 05 AM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/ac2806a9-711c-4fbb-a3ac-33f9c3fab535">
+
+
+Select "incoming webhook":
+
+<img width="346" alt="Screenshot 2024-01-21 at 10 35 21 AM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/0a5aafab-b3db-4128-9651-f8cc718d9307">
+
+
+Click on "Add Incoming Webhook"
+
+Next, for the title of the new webhook to "Prometheus Alertmanager" and set the channel to #walmart-alerts - and click Save at the bottom:
+
+<img width="1007" alt="Screenshot 2024-01-21 at 10 40 53 AM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/06e34111-5bb2-4038-99d9-c3c66b836ef3">
+
+
+Next, Mattermost will give you the URL of the newly created webhook - copy this URL somewhere locally because you will need it to setup  Alertmanager in the next step.
+
+
+
+## Alertmanager download and configuration
 
 Alertmanager does not come with Prometheus by default so we need to install it.
 
-Let's download and run the Alertmanager with a configuration that sends all alerts to the #alerts channel in our Mattermost setup. We will use Alertmanager's Slack notification integration for this, as it is compatible with Mattermost's.
 
-Run this command to download Alertmanager v0.24.0 for Linux (see [the download page](https://prometheus.io/download/#alertmanager) for other versions):
 
-```bash
-wget https://github.com/prometheus/alertmanager/releases/download/v0.24.0/alertmanager-0.24.0.linux-amd64.tar.gz
-```
 
-Then, extract the tarball.  You can run this from the Desktop folder:
+You can go to the [the download page](https://prometheus.io/download/#alertmanager), and then under the `alertmanager` section right click on the link that is appropriate for your operating system.  Macbook users should go to the darwin section and Windows users should go to the windows section.
 
-```bash
-tar xvfz alertmanager-0.24.0.linux-amd64.tar.gz
-```
+You can click on the link to download the file or use the `wget` utility if you have it to download as well.
 
-Then, change into the extracted directory:
+
+Extract the tarball by click on the tar file.  Then, change into the new directory:
 
 ```bash
-cd alertmanager-0.24.0.linux-amd64
+cd alertmanager-0.26.0.darwin-amd64
 ```
 
 Create (or replace) the file alertmanager.yml with the following content. You will need to replace the <webhook URL> placeholder in the configuration below with the webhook URL that Mattermost gave you earlier and you should have noted down:
