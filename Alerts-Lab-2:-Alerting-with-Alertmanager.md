@@ -1,6 +1,5 @@
 # Lab Overview
 
-
 Our Prometheus server is now evaluating and showing firing alerts based on the alerting rules we configured, but we are not getting any notifications for alerts yet. To send alert notifications, we will need to set up an Alertmanager and tell Prometheus to forward its alerts to it. 
 
 The Alertmanager will then allow us to route, group, throttle, and otherwise process the incoming stream of raw alerts into sensible notifications that you can consume as an operator.
@@ -21,22 +20,29 @@ The easiest way to run Mattermost is via Docker:
 ```bash
 docker run \
   -d \
-  --name mattermost-preview \
-  --publish 8065:8065 \
+  --name mattermost-container \
+  --publish 8090:8065 \
   --add-host dockerhost:127.0.0.1 \
   mattermost/mattermost-preview:6.5.0
 ```
 
-Note that in order to copy and paste while in your virtual machines you will need to use control+shift+c and control+shift+v.
 
-Give it a few minutes for the database initialization of Mattermost to complete. Then, head to http://localhost:8065/ to see the Mattermost web interface.
+It will take a couple of minutes for the database initialization of Mattermost to complete. Then, go to http://localhost:8090/ to see the Mattermost web interface.
 
 
 ## Create a local account in Mattermost
 
 1. Create an account in your local installation with the email alerts@walmart.com. For username and password, just go ahead and put in your name for both - these details don't matter and you can choose other values if you like.
 
-2. Create an organization named "Test Org"
+<img width="549" alt="Screenshot 2024-01-20 at 10 08 25 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/c91598e3-1c98-4005-bec2-7f15a1dbdb90">
+
+
+
+2. For organization, just put in "Test Org":
+
+<img width="1033" alt="Screenshot 2024-01-20 at 10 09 46 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/66872f14-0445-429a-bfcf-4b8c1765457e">
+
+
 
 Confirm your Mattermost server's URL. The default of http://localhost:8065 should already be correct here.
 
