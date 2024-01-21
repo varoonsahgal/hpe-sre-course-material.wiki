@@ -20,7 +20,7 @@ global:
 scrape_configs:
   - job_name: 'demo'
     static_configs:
-      - targets: ['host.docker.internal:8080', 'host.docker.internal:8081', `host.docker.internal:8082`]
+      - targets: ['host.docker.internal:8080', 'host.docker.internal:8081', 'host.docker.internal:8082']
 ```
 
 
