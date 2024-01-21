@@ -83,9 +83,9 @@ Next, Mattermost will give you the URL of the newly created webhook - copy this 
 
 ## Alertmanager download and configuration
 
-Alertmanager does not come with Prometheus by default so we need to install it.
+Alertmanager does not come with Prometheus by default so we need to download and install it locally.
 
-
+Alertmanager has a Slack integration that is also compatible with the Mattermost client and we will use that to send out alerts.
 
 
 You can go to the [the download page](https://prometheus.io/download/#alertmanager), and then under the `alertmanager` section right click on the link that is appropriate for your operating system.  Macbook users should go to the darwin section and Windows users should go to the windows section.
@@ -99,7 +99,9 @@ Extract the tarball by click on the tar file.  Then, change into the new directo
 cd alertmanager-0.26.0.darwin-amd64
 ```
 
-Create (or replace) the file alertmanager.yml with the following content. You will need to replace the <webhook URL> placeholder in the configuration below with the webhook URL that Mattermost gave you earlier and you should have noted down:
+Replace the alertmanager.yml file with the contents below.
+
+ You will need to replace the <webhook URL> placeholder in the configuration below with the webhook URL that Mattermost gave you earlier and you should have noted down:
 
 ```yml
 route:
@@ -114,7 +116,7 @@ route:
 receivers:
 - name: slack
   slack_configs:
-  - api_url: '<webhook URL>' # <––– REPLACE THIS!
+  - api_url: '<webhook URL>' # <––– replace this with the WEBHOOK url you got earlier
     channel: '#alerts'
     # Also send notifications for resolved alerts.
     send_resolved: true
@@ -158,7 +160,9 @@ inhibit_rules:
   - job
 ```
 
-The configuration uses heavy templating in the title and text fields of the Slack / Mattermost notification to show a summary of the received alerts in the title, as well as the full label and annotation details, along with a URL pointing back to the generating Prometheus server, in the message body. It also sets up an inhibit rule to not send notifications for the DemoServiceInstanceDown alert when the DemoServiceAllInstancesDown alert is simultaneously firing for the same job.
+The configuration uses heavy templating in the title and text fields of the Slack / Mattermost notification to show a summary of the received alerts in the title, as well as the full label and annotation details, along with a URL pointing back to the generating Prometheus server, in the message body. 
+
+It also sets up an inhibit rule to not send notifications for the DemoServiceInstanceDown alert when the DemoServiceAllInstancesDown alert is simultaneously firing for the same job.
 
 
 Go ahead and run the Alertmanager:
