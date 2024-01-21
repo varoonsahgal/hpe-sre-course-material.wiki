@@ -21,13 +21,13 @@ The easiest way to run Mattermost is via Docker:
 docker run \
   -d \
   --name mattermost-container \
-  --publish 8090:8065 \
+  --publish 8065:8065 \
   --add-host dockerhost:127.0.0.1 \
   mattermost/mattermost-preview:6.5.0
 ```
 
 
-It will take a couple of minutes for the database initialization of Mattermost to complete. Then, go to http://localhost:8090/ to see the Mattermost web interface.
+It will take a couple of minutes for the database initialization of Mattermost to complete. Then, go to http://localhost:8065/ to see the Mattermost web interface.
 
 
 ## Create a local account in Mattermost
