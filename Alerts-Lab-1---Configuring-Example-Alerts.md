@@ -197,7 +197,13 @@ Currently, no alerts are firing:
 
 <img width="1312" alt="Screenshot 2024-01-28 at 7 45 49 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/435b767d-fac3-4aa7-94a0-423daf5c2b25">
 
+But, go ahead and kill one of the demo services by killing one of the Docker containers - maybe the one on 8080 (which one of the 3 is up to you).  You will see a pending state for the alert.  The amount of time it remains pending before it moves to `firing` depends on the `for` time clause of 1 minute:
 
+<img width="943" alt="Screenshot 2024-01-28 at 9 22 21 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/3dcd87e6-c050-49d7-b2ba-5795f567ec2d">
+
+When it goes to the firing state it will look like this:
+
+<img width="1150" alt="Screenshot 2024-01-28 at 9 36 14 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/9196abeb-c9d4-43b6-bfdb-9865eaf4d345">
 
 
 
