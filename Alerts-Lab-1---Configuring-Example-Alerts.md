@@ -191,6 +191,15 @@ Head to http://localhost:9090/alerts to view the "Alerts" page on your Prometheu
 
 <img width="1049" alt="Screen Shot 2023-02-14 at 3 03 01 PM" src="https://user-images.githubusercontent.com/25653204/218848792-ecf811d9-1132-439e-ae14-49957e09568a.png">
 
+NEW SCREENSHOT HERE:
+
+Currently, no alerts are firing:
+
+<img width="1312" alt="Screenshot 2024-01-28 at 7 45 49 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/435b767d-fac3-4aa7-94a0-423daf5c2b25">
+
+
+
+
 
 Enable the "Show annotations" checkbox at the top right to include alert annotation details when expanding an alerting rule.
 
