@@ -182,7 +182,7 @@ The Alertmanager listens on port 9093 by default (this can be adjusted using the
 
 Next, we need to tell Prometheus where to find our Alertmanager, so it can send firing alerts to it.
 
-Add the following to the scrape_configs section in your prometheus.yml Prometheus configuration file:
+Add the following above the scrape_configs (and at the same level as `rule_files`) section in your prometheus.yml Prometheus configuration file:
 
 ```yaml
 alerting:
