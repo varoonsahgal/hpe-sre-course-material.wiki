@@ -204,44 +204,33 @@ Head to your Prometheus server's status page at http://localhost:9090/status and
 The Alertmanager's web UI is a great place to see all the alerts that are currently firing in the Prometheus servers connected to that particular Alertmanager. Head to http://localhost:9093/ to see all firing alerts that it has currently received from Prometheus. It should look something like this (depending on which alerts are currently firing):
 
 
-<img width="1035" alt="Screen Shot 2023-02-14 at 12 47 02 PM" src="https://user-images.githubusercontent.com/25653204/218816882-90420b25-a7e9-4c6c-b09b-47f97816e06a.png">
+<img width="1145" alt="Screenshot 2024-02-05 at 1 08 11 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/c129a9a1-5a34-4db1-a745-185fbc400078">
 
 
-The input field in the "Filter" tab lets you enter PromQL-style label matchers to only display alerts with specific label values. For example, you could enter alertname="DemoServiceHighErrorRate" to only show alerts with the name DemoServiceHighErrorRate:
 
-<img width="1066" alt="Screen Shot 2023-02-14 at 12 50 50 PM" src="https://user-images.githubusercontent.com/25653204/218817728-53ee91a5-ef2c-4be8-b679-3cc48a245734.png">
+The input field in the "Filter" tab lets you enter PromQL-style label matchers to only display alerts with specific label values. 
 
+For example, you could enter alertname="SingleInstanceDown" to only show alerts with the name SingleInstanceDown:
 
-The "Group" tab allows you to configure how to group the displayed alerts. By default, alerts are grouped by their group_by labels of the route they belong to. Using the "Enable custom grouping" checkbox, you can specify a manual list of label names to group the alerts by.
+<img width="1008" alt="Screenshot 2024-02-05 at 1 10 06 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/53a13a52-b06d-4ce6-b109-aaf2183acb70">
 
-You can also filter which receivers to show alerts for, as well as whether to also include silenced or inhibited alerts in the display.
 
 On an individual alert, you can click on the "Info" field to show the full annotation details:
 
-
-<img width="1103" alt="Screen Shot 2023-02-14 at 12 56 27 PM" src="https://user-images.githubusercontent.com/25653204/218818861-01bbe288-7dcd-4dbc-bdae-d1ce7dbd7734.png">
-
-You can also click on the "Source" link to show the underlying alerting PromQL expression in the Prometheus server that generated the alert:
+<img width="894" alt="Screenshot 2024-02-05 at 1 12 24 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/74efeb82-7975-4607-91a9-37f625f33705">
 
 
-<img width="1056" alt="Screen Shot 2023-02-14 at 12 57 12 PM" src="https://user-images.githubusercontent.com/25653204/218819022-f3d3d103-b4b8-4a7d-9951-68ce19479ead.png">
-
-
-During an outage, inspecting the original alerting rule expression like this is often a good starting point for further debugging. You could then proceed to refine the alerting expression into something that helps you pinpoint the problem better (e.g. by changing aggregation levels or removing filters).
 
 
 ## Viewing Notifications in Slack
 
-By now, some alert notifications for the DemoServiceHighErrorRate and DemoServiceHighLatency alerts should have arrived in the #alerts channel on Slack as well:
+By now, some alert notifications for the SingleInstanceDown alert should have arrived in your Slack channel as well:
 
-<img width="1086" alt="Screen Shot 2023-02-14 at 1 00 15 PM" src="https://user-images.githubusercontent.com/25653204/218819658-f0311a07-852d-4151-bfbf-fb249a1cc8ab.png">
-
+<img width="763" alt="Screenshot 2024-02-05 at 1 14 39 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/54e63158-f029-4e80-b4b1-58b5ac473a22">
 
 
 
 You can see how the templated title and body texts include a lot of the label and annotation data, as well as a link back to the alert-generating Prometheus server. Notifications for firing alerts are shown in red, while resolved ones are shown with a green color.
-
-In the notification example above, you can see that the demo service is currently experiencing a high error rate of 0.5% for GET requests on the /api/foo path and even higher error rates for two other path and method combinations. As a next step, you would likely consult your service's request logs, traces, or similar signal type to determine the exact nature of the problem.
 
 
 ## Setting Silences
