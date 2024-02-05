@@ -236,21 +236,30 @@ You can see how the templated title and body texts include a lot of the label an
 ## Setting Silences
 
 
-Sometimes you already know that you don't want to receive any more alerts of a particular kind for a given period of time. This could be because you are performing planned maintenance for a system or service, or because you are already aware of an ongoing incident and getting more alerts for it would be distracting. The Alertmanager web UI lets you create a temporary silence for this kind of situation. Silences mute a set of alerts based on a set of label matchers and a start and end time. After the end time is reached, the Alertmanager automatically expires the silence, which avoids accidentally muting alerts forever.
+Sometimes you already know that you don't want to receive any more alerts of a particular kind for a given period of time. This could be because you are performing planned maintenance for a system or service, or because you are already aware of an ongoing incident and getting more alerts for it would be distracting. 
 
-Let's imagine that we are aware of high error rates in our demo service and are already looking into the problem. To avoid receiving further notifications for this issue while we are fixing things, let's create a one-hour silence for the DemoServiceHighErrorRate alert.
+The Alertmanager web UI lets you create a temporary silence for this kind of situation. Silences mute a set of alerts based on a set of label matchers and a start and end time. After the end time is reached, the Alertmanager automatically expires the silence, which avoids accidentally muting alerts forever.
 
-Head to http://localhost:9093/#/silences and click on "New Silence":
+Suppose we are aware that one of our instances is down - and we do not want to receive any more alerts for it while we are fixing the problem. 
 
-<img width="1048" alt="Screen Shot 2023-02-14 at 1 06 03 PM" src="https://user-images.githubusercontent.com/25653204/218820852-06c0c256-cabb-4c35-a401-635932222720.png">
+So, let's create a 30 minute silence for the SingleInstanceDown alert.
 
-
-First we need to configure when our silence should start and when it should expire. By default, the "Start" field will contain the current time, and the "End" field will show a time in the future that changes depending on the "Duration" field (2h by default). Change the "Duration" field to 1h for a one-hour silence and note how the "End" field automatically updates as well:
-
-<img width="1083" alt="Screen Shot 2023-02-14 at 1 07 30 PM" src="https://user-images.githubusercontent.com/25653204/218821143-8f9a2e15-24e2-4114-8736-50bc397cc3de.png">
+Head to http://localhost:9093/#/silences and click on "New Silence" in the top right:
 
 
-Next, we need to provide a list of label matchers to tell Alertmanager which alerts to silence. We need to be careful here to avoid silencing unrelated alerts! To be safe, let's create a matcher both for the name of the alert (alertname="DemoServiceHighErrorRate" label) as well as the job name (job="demo"):
+<img width="1189" alt="Screenshot 2024-02-05 at 4 43 28 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/89687135-e3da-4ba2-8aeb-077c0fdb7a4c">
+
+First we need to configure when our silence should start and when it should expire. By default, the "Start" field will contain the current time, and the "End" field will show a time in the future that changes depending on the "Duration" field. 
+
+Change the "Duration" field to 30m for a 30 minute silence and note how the "End" field automatically updates as well:
+
+<img width="1178" alt="Screenshot 2024-02-05 at 4 44 54 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/5cbb65a1-a9ac-4d24-9319-e22433eea404">
+
+
+
+Next, under matchers we provide label matchers to tell Alertmanager which alerts to silence.  
+
+
 
 <img width="1093" alt="Screen Shot 2023-02-14 at 1 10 59 PM" src="https://user-images.githubusercontent.com/25653204/218821803-83ea77dd-0b92-4d5b-9920-65e776e43fe5.png">
 
