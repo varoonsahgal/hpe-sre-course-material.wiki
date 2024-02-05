@@ -188,14 +188,11 @@ Add the following above the scrape_configs (and at the same level as `rule_files
 alerting:
   alertmanagers:
   - static_configs:
-    - targets: ['localhost:9093']
+    - targets: ['host.docker.internal:9093']
 ```
 
-Since we have edited the config file we need to restart the Prometheus server -  Reload the Prometheus configuration by sending a HUP signal to the Prometheus process:
+Go ahead and restart your prometheus container as well - either CTRL-C or docker stop <id> and docker rm <id> should do the trick.
 
-```bash
-killall -HUP prometheus
-```
 
 Head to your Prometheus server's status page at http://localhost:9090/status and verify that the "Alertmanagers" heading lists the configured Alertmanager endpoint.
 
@@ -233,9 +230,9 @@ You can also click on the "Source" link to show the underlying alerting PromQL e
 During an outage, inspecting the original alerting rule expression like this is often a good starting point for further debugging. You could then proceed to refine the alerting expression into something that helps you pinpoint the problem better (e.g. by changing aggregation levels or removing filters).
 
 
-## Viewing Notifications in Mattermost
+## Viewing Notifications in Slack
 
-By now, some alert notifications for the DemoServiceHighErrorRate and DemoServiceHighLatency alerts should have arrived in the #alerts channel on Mattermost (or Slack) as well:
+By now, some alert notifications for the DemoServiceHighErrorRate and DemoServiceHighLatency alerts should have arrived in the #alerts channel on Slack as well:
 
 <img width="1086" alt="Screen Shot 2023-02-14 at 1 00 15 PM" src="https://user-images.githubusercontent.com/25653204/218819658-f0311a07-852d-4151-bfbf-fb249a1cc8ab.png">
 
