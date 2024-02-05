@@ -257,20 +257,22 @@ Change the "Duration" field to 30m for a 30 minute silence and note how the "End
 
 
 
-Next, under matchers we provide label matchers to tell Alertmanager which alerts to silence.  
+Next, under matchers we provide label matchers to tell Alertmanager which alerts to silence.  You can go ahead and put in the same matchers: 
 
 
 
-<img width="1093" alt="Screen Shot 2023-02-14 at 1 10 59 PM" src="https://user-images.githubusercontent.com/25653204/218821803-83ea77dd-0b92-4d5b-9920-65e776e43fe5.png">
+<img width="1197" alt="Screenshot 2024-02-05 at 4 49 07 PM" src="https://github.com/varoonsahgal/hpe-sre-course-material/assets/25653204/37b784ac-21db-45d1-9d40-478b9c76e9a6">
 
-You can enter anything you like in the "Creator" and "Comment" fields. These fields remind yourself or tell a colleague who created the silence and why.
+
+
+Put  anything you like in the "Creator" and "Comment" fields. These fields detail who created the silence and why.
 
 
 Click on "Preview Alerts" to see a list of currently firing alerts known to the Alertmanager that would be muted by this silence. 
 
 Previewing the to-be-silenced alerts can help reassure you that your label matchers are both sufficient and specific enough to silence the intended alerts, but not unrelated ones.
 
-Finally, click on "Create" to create the silence. You can now also confirm that you won't get any further notifications in Mattermost for the DemoServiceHighErrorRate alerts for one hour.
+Finally, click on "Create" to create the silence. You can now also confirm that you won't get any further notifications in Slack for that specific alert for a half hour.
 
 
 
